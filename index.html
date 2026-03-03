@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jhon Wesley - Frontend Developer">
+  <meta property="og:description" content="Interfaces rapidas, responsivas e com otima UX.">
+  <meta property="og:image" content="imagens/COWEB.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Jhon Wesley | Frontend Developer</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Box icons -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+  <!-- Spotlight nos cards + barra de progresso de scroll -->
+  <div class="read-progress" id="readProgress"></div>
+  <div class="preloader" id="chipLoader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Loading animation">
+        <defs>
+          <linearGradient id="chipGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2d2d2d"></stop>
+            <stop offset="100%" stop-color="#0f0f0f"></stop>
+          </linearGradient>
+          <linearGradient id="textGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#eeeeee"></stop>
+            <stop offset="100%" stop-color="#888888"></stop>
+          </linearGradient>
+          <linearGradient id="pinGradient" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0%" stop-color="#bbbbbb"></stop>
+            <stop offset="50%" stop-color="#888888"></stop>
+            <stop offset="100%" stop-color="#555555"></stop>
+          </linearGradient>
+        </defs>
+
+        <g>
+          <path d="M100 100 H200 V210 H326" class="pl-trace-bg"></path>
+          <path d="M100 100 H200 V210 H326" class="pl-trace-flow pl-purple"></path>
+
+          <path d="M80 180 H180 V230 H326" class="pl-trace-bg"></path>
+          <path d="M80 180 H180 V230 H326" class="pl-trace-flow pl-blue"></path>
+
+          <path d="M60 260 H150 V250 H326" class="pl-trace-bg"></path>
+          <path d="M60 260 H150 V250 H326" class="pl-trace-flow pl-yellow"></path>
+
+          <path d="M100 350 H200 V270 H326" class="pl-trace-bg"></path>
+          <path d="M100 350 H200 V270 H326" class="pl-trace-flow pl-green"></path>
+
+          <path d="M700 90 H560 V210 H474" class="pl-trace-bg"></path>
+          <path d="M700 90 H560 V210 H474" class="pl-trace-flow pl-blue"></path>
+
+          <path d="M740 160 H580 V230 H474" class="pl-trace-bg"></path>
+          <path d="M740 160 H580 V230 H474" class="pl-trace-flow pl-green"></path>
+
+          <path d="M720 250 H590 V250 H474" class="pl-trace-bg"></path>
+          <path d="M720 250 H590 V250 H474" class="pl-trace-flow pl-red"></path>
+
+          <path d="M680 340 H570 V270 H474" class="pl-trace-bg"></path>
+          <path d="M680 340 H570 V270 H474" class="pl-trace-flow pl-yellow"></path>
+        </g>
+
+        <rect x="330" y="190" width="140" height="100" rx="20" ry="20" fill="url(#chipGradient)" stroke="#222" stroke-width="3"></rect>
+
+        <g>
+          <rect x="322" y="205" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+          <rect x="322" y="225" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+          <rect x="322" y="245" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+          <rect x="322" y="265" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+        </g>
+
+        <g>
+          <rect x="470" y="205" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+          <rect x="470" y="225" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+          <rect x="470" y="245" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+          <rect x="470" y="265" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+        </g>
+
+        <text x="400" y="240" class="pl-chip-text" text-anchor="middle" alignment-baseline="middle">Loading</text>
+
+        <circle cx="100" cy="100" r="5" fill="black"></circle>
+        <circle cx="80" cy="180" r="5" fill="black"></circle>
+        <circle cx="60" cy="260" r="5" fill="black"></circle>
+        <circle cx="100" cy="350" r="5" fill="black"></circle>
+        <circle cx="700" cy="90" r="5" fill="black"></circle>
+        <circle cx="740" cy="160" r="5" fill="black"></circle>
+        <circle cx="720" cy="250" r="5" fill="black"></circle>
+        <circle cx="680" cy="340" r="5" fill="black"></circle>
+      </svg>
+    </div>
+  </div>
+
+  <div class="circuit-zone">
+    <div class="circuit-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 2600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <g>
+          <path d="M180 40 V420 H520 V760 H420 V1120 H680 V1480 H560 V1840 H760 V2240" class="cb-trace"></path>
+          <path d="M180 40 V420 H520 V760 H420 V1120 H680 V1480 H560 V1840 H760 V2240" class="cb-flow cb-cyan"></path>
+
+          <path d="M300 0 V300 H740 V620 H620 V980 H860 V1320 H760 V1680 H980 V2140" class="cb-trace"></path>
+          <path d="M300 0 V300 H740 V620 H620 V980 H860 V1320 H760 V1680 H980 V2140" class="cb-flow cb-blue"></path>
+
+          <path d="M1260 80 V460 H920 V820 H1020 V1160 H820 V1520 H920 V1880 H700 V2300" class="cb-trace"></path>
+          <path d="M1260 80 V460 H920 V820 H1020 V1160 H820 V1520 H920 V1880 H700 V2300" class="cb-flow cb-violet"></path>
+
+          <path d="M1140 0 V260 H820 V560 H900 V900 H700 V1240 H820 V1600 H620 V2060" class="cb-trace"></path>
+          <path d="M1140 0 V260 H820 V560 H900 V900 H700 V1240 H820 V1600 H620 V2060" class="cb-flow cb-green"></path>
+
+          <path d="M720 20 V240 H520 V500 H780 V860 H620 V1220 H900 V1560 H740 V1940 H980 V2360" class="cb-trace"></path>
+          <path d="M720 20 V240 H520 V500 H780 V860 H620 V1220 H900 V1560 H740 V1940 H980 V2360" class="cb-flow cb-amber"></path>
+
+          <path d="M40 520 H260 M1180 540 H1400 M20 1460 H240 M1200 1480 H1420 M100 2320 H320 M1080 2360 H1320" class="cb-trace"></path>
+        </g>
+
+        <g>
+          <circle cx="180" cy="40" r="6" class="cb-node"></circle>
+          <circle cx="1260" cy="80" r="6" class="cb-node"></circle>
+          <circle cx="300" cy="0" r="6" class="cb-node"></circle>
+          <circle cx="1140" cy="0" r="6" class="cb-node"></circle>
+          <circle cx="720" cy="20" r="6" class="cb-node"></circle>
+          <circle cx="260" cy="520" r="6" class="cb-node"></circle>
+          <circle cx="1180" cy="540" r="6" class="cb-node"></circle>
+          <circle cx="240" cy="1460" r="6" class="cb-node"></circle>
+          <circle cx="1200" cy="1480" r="6" class="cb-node"></circle>
+          <circle cx="320" cy="2320" r="6" class="cb-node"></circle>
+          <circle cx="1080" cy="2360" r="6" class="cb-node"></circle>
+        </g>
+      </svg>
+    </div>
+
+  <!-- home section design -->
+  <section id="home" class="home">
+    <!-- Container da imagem -->
+    <div class="home-image">
+      <img src="imagens/eu-removebg-preview.png" alt="Foto de perfil de Jhon Wesley">
+    </div>
+
+    <!-- Container do conteudo textual -->
+    <div class="home-content">
+      <div class="home-badge">
+        <span class="dot"></span>
+        Disponivel para freelas
+      </div>
+      <h1>Ola, eu sou <span>Jhon Wesley</span></h1>
+      <div class="text-animate">
+        <h3>Frontend Developer | UI focada em resultado</h3>
+      </div>
+      <p>
+        Desenvolvo interfaces modernas, responsivas e rapidas, com foco em experiencia do usuario,
+        performance e codigo limpo. Transformo ideia em produto visual pronto para uso real.
+      </p>
+      <div class="home-proof" aria-label="Diferenciais principais">
+        <span class="proof-chip">+12 projetos praticos</span>
+        <span class="proof-chip">100% responsivo</span>
+        <span class="proof-chip">Codigo limpo e escalavel</span>
+      </div>
+      <div class="btn-box">
+        <a href="#projects" class="btn">Ver Projetos</a>
+        <button type="button" class="btn" data-contact-open>Fale Comigo</button>
+      </div>
+      <div class="home-sci">
+        <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+        <button type="button" aria-label="Contato" data-contact-open><i class='bx bx-envelope'></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="about" class="about bg-aurora" data-accent="teal">
+    <div class="wrap container">
+      <!-- Coluna de texto -->
+      <div class="about-text">
+        <h2 class="sec-title">Sobre mim</h2>
+
+        <p class="lead">
+          Sou <strong>Jhon Wesley</strong>, desenvolvedor frontend com foco em entregar
+          interfaces com visual forte, boa usabilidade e manutencao simples.
+          Trabalho com padroes consistentes, codigo organizado e melhoria continua.
+        </p>
+
+        <ul class="about-highlights">
+          <li><i class='bx bx-code-alt'></i> HTML, CSS e JavaScript com arquitetura front organizada</li>
+          <li><i class='bx bx-rocket'></i> Performance web: otimizacao de imagem, carga e interacao</li>
+          <li><i class='bx bx-devices'></i> Layout responsivo com foco em acessibilidade e consistencia visual</li>
+        </ul>
+
+        <div class="info-grid">
+          <div class="info">
+            <span class="label">Atuacao</span>
+            <span class="value">Frontend Web Developer</span>
+          </div>
+          <div class="info">
+            <span class="label">Local</span>
+            <span class="value">Rio de Janeiro, BR</span>
+          </div>
+          <div class="info">
+            <span class="label">Experiencia</span>
+            <span class="value">Projetos praticos e freelas</span>
+          </div>
+          <div class="info">
+            <span class="label">Formacao</span>
+            <span class="value">Analise e Desenvolvimento de Sistemas</span>
+          </div>
+        </div>
+
+        <div class="stack-chips" aria-label="Tecnologias principais">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">UI/UX</span>
+          <span class="chip">SQL.js</span>
+        </div>
+
+        <div class="about-actions">
+          <button type="button" class="btn-primary" data-contact-open>Solicitar CV</button>
+          <button type="button" class="btn-ghost" data-contact-open>Fale comigo</button>
+        </div>
+      </div>
+
+      <!-- Coluna visual / "cartao" -->
+      <div class="about-aside">
+        <div class="kpis">
+          <div class="kpi"><span class="num">+12</span><span class="desc">Projetos</span></div>
+          <div class="kpi"><span class="num">100%</span><span class="desc">Responsivo</span></div>
+          <div class="kpi"><span class="num">âˆž</span><span class="desc">Aprendizado</span></div>
+        </div>
+
+        <div class="about-card">
+          <img src="imagens/COWEB.png" alt="Banner sobre Jhon" class="about-img">
+          <ul class="contact-list">
+            <li><i class='bx bx-envelope'></i> Contato rapido pelo botao "Fale comigo"</li>
+            <li><i class='bx bx-link'></i> Projetos reais, codigo limpo e evolucao constante</li>
+            <li><i class='bx bx-translate'></i> PT-BR nativo - EN tecnico</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTAQUES PROFISSIONAIS -->
+  <section id="highlights" class="highlights" data-accent="cyan">
+    <div class="container">
+      <header class="highlights-head">
+        <h2 class="sec-title">Como Eu Entrego Valor</h2>
+        <p class="lead">Resumo rapido do meu foco tecnico e da forma como conduzo cada projeto.</p>
+      </header>
+
+      <div class="highlights-grid" aria-label="Diferenciais do trabalho">
+        <article class="h-card h-card-featured">
+          <span class="h-icon"><i class='bx bx-trophy'></i></span>
+          <h3>Entrega Profissional de Frontend</h3>
+          <p>
+            Trabalho com foco em produto real: interface forte, performance de carregamento,
+            estrutura de codigo limpa e experiencia consistente em desktop e mobile.
+          </p>
+
+          <ul>
+            <li>Arquitetura previsivel para facilitar manutencao e evolucao</li>
+            <li>Componentes reutilizaveis para acelerar novas entregas</li>
+            <li>UX focada em objetivo com visual moderno e leitura clara</li>
+          </ul>
+
+          <div class="h-featured-metrics">
+            <div class="h-fm">
+              <small>Projetos praticos</small>
+              <strong>+12</strong>
+            </div>
+            <div class="h-fm">
+              <small>Responsividade</small>
+              <strong>100%</strong>
+            </div>
+            <div class="h-fm">
+              <small>Foco de entrega</small>
+              <strong>UI + Performance</strong>
+            </div>
+          </div>
+
+          <div class="h-meta">
+            <span class="h-impact">Impacto: mais clareza, conversao e qualidade visual</span>
+            <div class="h-tags">
+              <span class="h-tag">HTML</span>
+              <span class="h-tag">CSS</span>
+              <span class="h-tag">JavaScript</span>
+              <span class="h-tag">UX</span>
+            </div>
+            <div class="h-cta-row">
+              <a href="#projects" class="h-cta">Ver projetos <i class='bx bx-right-arrow-alt'></i></a>
+              <button type="button" class="h-cta ghost" data-contact-open>Falar comigo</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="h-stack">
+          <article class="h-card h-card-compact">
+            <span class="h-icon"><i class='bx bx-git-branch'></i></span>
+            <h3>Fluxo de Desenvolvimento</h3>
+            <p>Do prototipo ao codigo final com estrutura clara e padrao visual consistente.</p>
+            <div class="h-meta">
+              <span class="h-impact">Impacto: manutencao simples e escala</span>
+              <div class="h-tags">
+                <span class="h-tag">Git</span>
+                <span class="h-tag">Figma</span>
+                <span class="h-tag">UI System</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="h-card h-card-compact">
+            <span class="h-icon"><i class='bx bx-line-chart'></i></span>
+            <h3>Resultado de Produto</h3>
+            <p>Projetos orientados a conversao, performance e confianca visual de marca.</p>
+            <div class="h-meta">
+              <span class="h-impact">Impacto: consistencia e ganho de percepcao</span>
+              <div class="h-tags">
+                <span class="h-tag">SEO</span>
+                <span class="h-tag">A11y</span>
+                <span class="h-tag">Performance</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills bg-gridline" data-accent="violet" >
+    <div class="wrap container">
+      <!-- Coluna 1: Hard Skills com barras -->
+      <div class="skills-col">
+        <h2 class="sec-title">Habilidades</h2>
+        <p class="lead">Foco em interfaces rapidas, responsivas e com boa usabilidade.</p>
+
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-head">
+              <div class="tag"><i class='bx bxl-html5'></i> HTML</div>
+              <span class="pct">90%</span>
+            </div>
+            <div class="meter"><span data-width="90%"></span></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-head">
+              <div class="tag"><i class='bx bxl-css3'></i> CSS</div>
+              <span class="pct">85%</span>
+            </div>
+            <div class="meter"><span data-width="85%"></span></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-head">
+              <div class="tag"><i class='bx bxl-javascript'></i> JavaScript</div>
+              <span class="pct">75%</span>
+            </div>
+            <div class="meter"><span data-width="75%"></span></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-head">
+              <div class="tag"><i class='bx bx-shape-square'></i> UI / UX</div>
+              <span class="pct">70%</span>
+            </div>
+            <div class="meter"><span data-width="70%"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna 2: Ferramentas + Soft Skills -->
+      <aside class="skills-col">
+        <div class="tool-card">
+          <h3>Ferramentas & Stack</h3>
+          <div class="chipgroup" aria-label="Ferramentas principais">
+            <span class="chip">Git</span>
+            <span class="chip">GitHub</span>
+            <span class="chip">Figma</span>
+            <span class="chip">SQL.js</span>
+            <span class="chip">Firebase (bsico)</span>
+            <span class="chip">Acessibilidade</span>
+          </div>
+        </div>
+
+        <div class="soft-card">
+          <h3>Soft Skills</h3>
+          <ul class="soft-list">
+            <li>
+              <span>Comunicao</span>
+              <div class="soft-level" aria-label="4 de 5">
+                <span class="on"></span><span class="on"></span><span class="on"></span><span
+                  class="on"></span><span></span>
+              </div>
+            </li>
+            <li>
+              <span>Organizao</span>
+              <div class="soft-level" aria-label="4 de 5">
+                <span class="on"></span><span class="on"></span><span class="on"></span><span
+                  class="on"></span><span></span>
+              </div>
+            </li>
+            <li>
+              <span>Resoluo de Problemas</span>
+              <div class="soft-level" aria-label="5 de 5">
+                <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span
+                  class="on"></span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="learn-card">
+          <h3>No radar</h3>
+          <ul class="checklist">
+            <li><i class='bx bx-check'></i> Padroes WAI-ARIA</li>
+            <li><i class='bx bx-check'></i> Testes de UI</li>
+            <li><i class='bx bx-check'></i> Otimizao web vitals</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experience" class="experience bg-stripes" data-accent="amber">
+    <div class="container">
+      <h2 class="sec-title">Experiencia</h2>
+
+      <ol class="tl">
+        <!-- Item 1 -->
+        <li class="tl-item">
+          <div class="tl-dot"></div>
+          <article class="tl-card">
+            <header class="tl-head">
+              <div class="when">2025 Atual</div>
+              <h3>Frontend Developer Autonomo</h3>
+              <p class="meta"><i class='bx bx-map'></i> Remoto  <i class='bx bx-time-five'></i> Projetos sob demanda
+              </p>
+            </header>
+
+            <p class="tl-text">
+              Criacao de landing pages e interfaces responsivas com foco em performance e UX.
+              Integracao leve com APIs e otimizacao on-page (SEO basico).
+            </p>
+
+            <ul class="tl-bullets">
+              <li><i class='bx bx-check'></i> Melhoria de tempo de carregamento em ate 35% (imagens otimizadas, lazy
+                loading).</li>
+              <li><i class='bx bx-check'></i> Padroes de **acessibilidade** (semantica, contraste e navegacao por
+                teclado).</li>
+              <li><i class='bx bx-check'></i> Componentizacao e CSS organizado para **reuso**.</li>
+            </ul>
+
+            <div class="chipgroup tl-stack">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">UI/UX</span>
+            </div>
+
+            <footer class="tl-actions">
+              <a class="btn-link" href="#projects">Ver projetos</a>
+            </footer>
+          </article>
+        </li>
+
+        <!-- Item 2 -->
+        <li class="tl-item">
+          <div class="tl-dot"></div>
+          <article class="tl-card">
+            <header class="tl-head">
+              <div class="when">2024 - 2025</div>
+              <h3>ColdGend - Projeto pessoal</h3>
+              <p class="meta"><i class='bx bx-cog'></i> Verificador de sites - Login automatico</p>
+            </header>
+
+            <p class="tl-text">
+              Sistema para testar online/offline, efetuar login automatico e registrar prints.
+              Versao local com **SQL.js** e refinamentos de UI/UX.
+            </p>
+
+            <ul class="tl-bullets">
+              <li><i class='bx bx-check'></i> Migracao de Firestore para **SQL.js local** mantendo layout e navegacao
+                intactos.</li>
+              <li><i class='bx bx-check'></i> Paineis separados: cadastros de sites e acessos **AnyDesk**.</li>
+              <li><i class='bx bx-check'></i> Filtros, exclusao, espaamentos e interacoes refinadas.</li>
+            </ul>
+
+            <div class="chipgroup tl-stack">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">SQL.js</span>
+            </div>
+
+            <footer class="tl-actions">
+              <a class="btn-link" href="#projects">Repositorio</a>
+            </footer>
+          </article>
+        </li>
+
+        <!-- Item 3 -->
+        <li class="tl-item">
+          <div class="tl-dot"></div>
+          <article class="tl-card">
+            <header class="tl-head">
+              <div class="when">2024</div>
+              <h3>Daily Focus - Web App</h3>
+              <p class="meta"><i class='bx bx-task'></i> Gestao de rotina e produtividade</p>
+            </header>
+
+            <p class="tl-text">
+              Aplicacao focada em rotina diaria com fluxo de tarefas, organizacao por prioridade
+              e interface pensada para uso rapido no dia a dia.
+            </p>
+
+            <ul class="tl-bullets">
+              <li><i class='bx bx-check'></i> Estrutura de tarefas com estados e filtros para acompanhamento.</li>
+              <li><i class='bx bx-check'></i> Interface limpa, responsiva e com navegacao objetiva.</li>
+              <li><i class='bx bx-check'></i> Base pronta para evolucao com API e persistencia local.</li>
+            </ul>
+
+            <div class="chipgroup tl-stack">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">App Web</span>
+            </div>
+
+            <footer class="tl-actions">
+              <a class="btn-link" href="https://github.com/brjhon/Daily-Focus" target="_blank" rel="noopener">Repositorio</a>
+            </footer>
+          </article>
+        </li>
+
+        <!-- Item 4 -->
+        <li class="tl-item">
+          <div class="tl-dot"></div>
+          <article class="tl-card">
+            <header class="tl-head">
+              <div class="when">2024</div>
+              <h3>Dashboard Web - Painel Operacional</h3>
+              <p class="meta"><i class='bx bx-bar-chart-alt-2'></i> Dashboard para monitoramento</p>
+            </header>
+
+            <p class="tl-text">
+              Projeto de dashboard com foco em leitura rapida de informacoes, componentes reutilizaveis
+              e visual consistente para tomada de decisao.
+            </p>
+
+            <ul class="tl-bullets">
+              <li><i class='bx bx-check'></i> Cards de KPI com hierarquia visual clara e destaque de metricas.</li>
+              <li><i class='bx bx-check'></i> Layout modular para evoluir telas sem quebrar padrao.</li>
+              <li><i class='bx bx-check'></i> Base preparada para integrar dados dinamicos.</li>
+            </ul>
+
+            <div class="chipgroup tl-stack">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Dashboard</span>
+            </div>
+
+            <footer class="tl-actions">
+              <a class="btn-link" href="https://github.com/servicoscor/DASHBOARD" target="_blank" rel="noopener">Repositorio</a>
+            </footer>
+          </article>
+        </li>
+
+        <!-- Item 5 -->
+        <li class="tl-item">
+          <div class="tl-dot"></div>
+          <article class="tl-card">
+            <header class="tl-head">
+              <div class="when">2025 - Atual</div>
+              <h3>App COR Rio - Mobile (Android e iOS)</h3>
+              <p class="meta"><i class='bx bx-mobile-alt'></i> Aplicativo operacional do Centro de Operacoes e Resiliencia</p>
+            </header>
+
+            <p class="tl-text">
+              Projeto mobile institucional para acompanhamento de estagios operacionais da cidade,
+              condicoes climaticas, cameras de transito e recursos em tempo real.
+            </p>
+
+            <ul class="tl-bullets">
+              <li><i class='bx bx-check'></i> Android ja publicado com fluxo funcional em producao.</li>
+              <li><i class='bx bx-check'></i> Versao iOS em desenvolvimento com evolucao de funcionalidades.</li>
+              <li><i class='bx bx-check'></i> Interface focada em clareza, rapidez e uso operacional.</li>
+            </ul>
+
+            <div class="chipgroup tl-stack">
+              <span class="chip">Android</span>
+              <span class="chip">iOS</span>
+              <span class="chip">App Mobile</span>
+              <span class="chip">Operacoes</span>
+            </div>
+
+            <footer class="tl-actions">
+              <a class="btn-link" href="#projects">Ver no destaque</a>
+            </footer>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projects" class="projects bg-mesh" data-accent="cyan">
+    <div class="container">
+
+            <header class="projects-head">
+        <h2 class="sec-title">Meus Projetos</h2>
+        <p class="projects-lead">
+          Selecao dos trabalhos que melhor mostram minha evolucao em frontend:
+          interface visual, interacao, organizacao de codigo e foco em resultado real.
+        </p>
+
+        <div class="projects-kpis" aria-label="Indicadores da secao de projetos">
+          <article class="pkpi">
+            <small>Projetos ativos</small>
+            <strong><span id="projCount">0</span> publicados</strong>
+          </article>
+          <article class="pkpi">
+            <small>Stack principal</small>
+            <strong>HTML, CSS e JavaScript</strong>
+          </article>
+          <article class="pkpi">
+            <small>Objetivo</small>
+            <strong>Produto bonito, rapido e funcional</strong>
+          </article>
+        </div>
+      </header>
+
+      <div class="project-spotlight" id="projectSpotlight" aria-label="Projetos em destaque" tabindex="0">
+        <button class="spot-nav prev" id="spotPrev" type="button" aria-label="Projeto anterior">
+          <i class='bx bx-chevron-left'></i>
+        </button>
+
+        <div class="spot-track">
+          <button class="spot-card spot-prev" id="spotCardPrev" type="button" aria-label="Selecionar projeto anterior"></button>
+          <button class="spot-card spot-active" id="spotCardActive" type="button" aria-label="Projeto destacado"></button>
+          <button class="spot-card spot-next" id="spotCardNext" type="button" aria-label="Selecionar proximo projeto"></button>
+        </div>
+
+        <button class="spot-nav next" id="spotNext" type="button" aria-label="Proximo projeto">
+          <i class='bx bx-chevron-right'></i>
+        </button>
+
+        <div class="spot-detail">
+          <div class="spot-copy">
+            <h3 id="spotTitle">Projeto destaque</h3>
+            <p id="spotDesc">Navegue entre os projetos e veja os detalhes aqui.</p>
+            <div class="spot-meta">
+              <span class="spot-pill" id="spotKindPill">Dashboard interativo</span>
+              <span class="spot-pill" id="spotTypePill">Projeto</span>
+              <span class="spot-pill" id="spotStatusPill">Code</span>
+            </div>
+          </div>
+
+          <div class="spot-widget" aria-label="Resumo do projeto">
+            <div class="spot-widget-head">
+              <strong id="spotWidgetTitle">Performance Analytics</strong>
+              <span class="spot-widget-live"><span class="dot"></span><span id="spotWidgetLive">Live</span></span>
+            </div>
+
+            <div class="spot-widget-stats">
+              <div class="spot-widget-box">
+                <small>Total Views</small>
+                <strong id="spotViews">24.5K</strong>
+                <em id="spotViewsDelta">+12.3%</em>
+              </div>
+              <div class="spot-widget-box">
+                <small>Conversions</small>
+                <strong id="spotConv">1.2K</strong>
+                <em id="spotConvDelta">+8.1%</em>
+              </div>
+            </div>
+
+            <div class="spot-widget-chart" aria-hidden="true">
+              <span class="sw-bar" style="--h:40%"></span>
+              <span class="sw-bar" style="--h:62%"></span>
+              <span class="sw-bar" style="--h:76%"></span>
+              <span class="sw-bar" style="--h:48%"></span>
+              <span class="sw-bar" style="--h:85%"></span>
+              <span class="sw-bar" style="--h:68%"></span>
+              <span class="sw-bar" style="--h:94%"></span>
+            </div>
+
+            <div class="spot-widget-foot">
+              <span id="spotPeriod">Ultimos 7 dias</span>
+              <span class="spot-widget-link">View details <i class='bx bx-chevron-right'></i></span>
+            </div>
+          </div>
+
+          <div class="spot-actions">
+            <a id="spotLive" class="btn" href="#" target="_blank" rel="noopener">Ver projeto</a>
+            <a id="spotCode" class="btn-ghost" href="#" target="_blank" rel="noopener">Ver codigo</a>
+          </div>
+        </div>
+
+        <div class="spot-dots" id="spotDots" aria-label="Selecionar projeto"></div>
+      </div>
+
+    </div>
+  </section>
+
+  </div>
+
+  <button class="fx-toggle" id="fxToggle" type="button" aria-label="Controlar intensidade da animacao de fundo">
+    FX: Medio
+  </button>
+
+  <!-- MODAL DE CONTATO -->
+  <div class="contact-modal" id="contactModal" aria-hidden="true" role="dialog" aria-labelledby="contactTitle">
+    <div class="contact-dialog" role="document" tabindex="-1">
+      <button class="contact-close" type="button" aria-label="Fechar">x</button>
+      <div class="contact-content">
+        <h3 id="contactTitle">Fale comigo</h3>
+        <form id="contactForm" novalidate>
+          <div class="input-group">
+            <input type="text" id="name" placeholder=" " required>
+            <label for="name">Seu nome</label>
+          </div>
+          <div class="input-group">
+            <input type="email" id="email" placeholder=" " required>
+            <label for="email">Seu email</label>
+          </div>
+          <div class="input-group">
+            <textarea id="message" rows="4" placeholder=" " required></textarea>
+            <label for="message">Sua mensagem</label>
+          </div>
+          <button type="submit" class="btn">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!--   <section id="contact" class="contact">
+    <div class="container">
+      <h2>Contato</h2>
+      <div class="contact-container">
+        <form novalidate>
+          <div class="input-group">
+            <input type="text" id="name" placeholder=" " required>
+            <label for="name">Seu nome</label>
+          </div>
+          <div class="input-group">
+            <input type="email" id="email" placeholder=" " required>
+            <label for="email">Seu email</label>
+          </div>
+          <div class="input-group">
+            <textarea id="message" rows="4" placeholder=" " required></textarea>
+            <label for="message">Sua mensagem</label>
+          </div>
+          <button type="submit" class="btn">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-top container">
+      <div class="footer-brand">
+        <a href="#home" class="brand">JW.dev</a>
+        <p class="tagline">Construindo interfaces rapidas e bonitas.</p>
+
+        <div class="socials">
+          <a class="social" href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+            <!-- GitHub -->
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="currentColor"
+                d="M12 .5A12 12 0 0 0 0 12.7c0 5.4 3.4 10 8.2 11.6.6.1.8-.3.8-.6v-2c-3.3.8-4-1.5-4-1.5-.6-1.5-1.4-1.9-1.4-1.9-1.2-.9.1-.9.1-.9 1.3.1 2 .9 2 .9 1.2 2 3 1.4 3.7 1.1.1-.9.5-1.4.8-1.7-2.6-.3-5.3-1.4-5.3-6.2 0-1.4.5-2.5 1.2-3.4-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.5 1.3a12.3 12.3 0 0 1 6.3 0c2.4-1.6 3.4-1.3 3.4-1.3.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.4 0 4.9-2.7 5.9-5.3 6.2.5.4.9 1.2.9 2.4v3.6c0 .3.2.7.8.6A12.2 12.2 0 0 0 24 12.7 12 12 0 0 0 12 .5z" />
+            </svg>
+          </a>
+          <a class="social" href="https://www.linkedin.com/" target="_blank" rel="noopener"
+            aria-label="LinkedIn">
+            <!-- LinkedIn -->
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="currentColor"
+                d="M4.98 3.5C4.98 4.9 3.87 6 2.5 6S0 4.9 0 3.5 1.12 1 2.5 1 4.98 2.1 4.98 3.5zM0 8h5v16H0zM8 8h4.7v2.2h.1c.7-1.3 2.5-2.6 5.1-2.6 5.4 0 6.4 3.5 6.4 8v9.4h-5V16c0-2-.1-4.6-2.8-4.6-2.8 0-3.2 2.1-3.2 4.4v8.2H8V8z" />
+            </svg>
+          </a>
+          <a class="social" href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)">
+            <!-- X -->
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="currentColor"
+                d="M18.2 2H21l-6.4 7.3L22 22h-6.9l-5.4-7.1L3.5 22H.7l6.9-7.9L2 2h6.9l4.9 6.6L18.2 2Zm-1.2 18h1.9L7.2 4H5.3l11.7 16Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-nav">
+        <h4>Mapa do site</h4>
+        <ul>
+          <li><a href="#about">Sobre</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experiencia</a></li>
+          <li><a href="#projects">Projetos</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-cta">
+        <h4>Vamos conversar?</h4>
+        <p>Tem uma ideia ou projeto? Me chama e eu te respondo rapidinho.</p>
+        <button class="btn" data-contact-open>Fale comigo</button>
+      </div>
+
+      <div class="footer-meta">
+        <h4>Disponibilidade</h4>
+        <ul class="bullet">
+          <li>Freelance: <strong>aberto</strong></li>
+          <li>Local: Rio de Janeiro, BR</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>(c) <span id="year"></span> Jhon Wesley. Feito com amor e cafe.</p>
+        <div class="mini-links">
+          <a href="#projects">Ver projetos</a>
+          <a href="#about">Sobre</a>
+        </div>
+      </div>
+    </div>
+
+    <button class="to-top" aria-label="Voltar ao topo" title="Voltar ao topo">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path fill="currentColor" d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8L6.4 13.4 5 12z" />
+      </svg>
+    </button>
+  </footer>
+
+
+
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>
